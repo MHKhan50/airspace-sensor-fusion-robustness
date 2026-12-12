@@ -46,7 +46,55 @@ def find_images(roots):
                     p = os.path.join(d, f); lab = label_of(p)
                     if lab:
                         items.append((p, lab))
+    if not items:
+        items = yolo_items(roots)
     return sorted(set(items))
+
+
+def yolo_items(roots):
+    """YOLO layout fallback: images/x.jpg with labels/x.txt; class names from a data.yaml if present
+    (else class 0 = bird, 1 = drone). An image is used only if all its boxes share one class."""
+    import re
+    names = None
+    for root in roots:
+        for d, _, files in os.walk(root, followlinks=True):
+            for f in files:
+                if f.endswith((".yaml", ".yml")) and names is None:
+                    txt = open(os.path.join(d, f), errors="ignore").read()
+                    m = re.search(r"names\s*:\s*\[([^\]]+)\]", txt)
+                    if m:
+                        names = [x.strip(" '\"").lower() for x in m.group(1).split(",")]
+    names = names or ["bird", "drone"]
+    items = []
+    for root in roots:
+        for d, _, files in os.walk(root, followlinks=True):
+            if os.path.basename(d).lower() != "images":
+                continue
+            ldir = os.path.join(os.path.dirname(d), "labels")
+            for f in files:
+                if not f.lower().endswith(EXT):
+                    continue
+                lf = os.path.join(ldir, os.path.splitext(f)[0] + ".txt")
+                if not os.path.exists(lf):
+                    continue
+                cls = {line.split()[0] for line in open(lf) if line.strip()}
+                if len(cls) == 1:
+                    k = int(float(cls.pop()))
+                    lab = names[k] if k < len(names) else None
+                    lab = "bird" if lab and "bird" in lab else ("drone" if lab and ("drone" in lab or "uav" in lab) else None)
+                    if lab:
+                        items.append((os.path.join(d, f), lab))
+    return items
+
+
+def show_inputs(roots, depth=3):
+    for root in roots:
+        for d, sub, files in os.walk(root, followlinks=True):
+            lvl = d[len(root):].count(os.sep)
+            if lvl <= depth:
+                print("  " * lvl + os.path.basename(d) + "/", len(files), "files", files[:3], flush=True)
+            else:
+                sub[:] = []
 
 
 def corrupt(img, kind, sev, rng):
@@ -159,6 +207,7 @@ def main():
     items = find_images(a.roots)
     print("images", len(items), {l: sum(1 for _, x in items if x == l) for l in ("bird", "drone")}, flush=True)
     if not items:
+        show_inputs(a.roots)
         raise SystemExit("No bird/drone images found: add a bird-vs-drone image dataset as notebook input")
     res = run(items, a.out, make_encoder()); figure(res, os.path.join(a.out, "image_robustness.png"))
 

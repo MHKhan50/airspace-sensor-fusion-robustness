@@ -40,3 +40,15 @@ def test_label_of():
     assert im.label_of("/kaggle/input/bird-vs-drone/Dataset/train/images/BT (12).jpg") == "bird"
     assert im.label_of("/kaggle/input/bird-vs-drone/Dataset/test/DT/x.jpg") == "drone"
     assert im.label_of("/kaggle/input/bird-vs-drone/Dataset/train/labels/a.jpg") is None
+
+
+def test_yolo_fallback(tmp_path):
+    from PIL import Image
+    for split in ("train",):
+        (tmp_path / split / "images").mkdir(parents=True); (tmp_path / split / "labels").mkdir()
+        for i, c in enumerate([0, 1, 1]):
+            Image.fromarray(np.zeros((8, 8, 3), np.uint8)).save(tmp_path / split / "images" / f"x{i}.jpg")
+            (tmp_path / split / "labels" / f"x{i}.txt").write_text(f"{c} 0.5 0.5 0.2 0.2\n")
+    (tmp_path / "data.yaml").write_text("names: ['bird', 'drone']\n")
+    items = im.find_images([str(tmp_path)])
+    assert sorted(l for _, l in items) == ["bird", "drone", "drone"]
