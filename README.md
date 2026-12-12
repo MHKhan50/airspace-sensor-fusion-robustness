@@ -1,5 +1,7 @@
 # AirFusion
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25136427.svg)](https://doi.org/10.5281/zenodo.25136427)
+
 Research code for **reliability-aware multimodal sensor fusion** in civilian airspace safety: classifying an airborne
 object as bird-like, small-UAV-like or unknown from passive image-summary, acoustic-summary and telemetry-summary
 features, and testing how the classifier behaves when sensors are noisy or missing. It is a classification study only;
