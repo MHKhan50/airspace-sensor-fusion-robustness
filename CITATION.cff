@@ -14,9 +14,11 @@ authors:
 abstract: >-
   A frozen ResNet-18 bird-versus-drone classifier trained on 3,000 Pexels images reaches 99.7% clean accuracy, but
   under camera degradation it drifts towards "bird": at 12-pixel resolution it calls 82% of drones birds, and under
-  strong blur 49%. An abstention threshold fixed on clean validation images keeps the accuracy of the answers it gives
-  at 99-100% in 14 of 15 degraded conditions, with at most 0.8% of drones called birds (4.4% under severe blur), by
-  declining most images it would get wrong. The repository also holds a synthetic multimodal fusion pipeline.
+  strong blur 49%. On its own image source, an abstention threshold fixed on clean validation images keeps answered
+  accuracy at 99-100% in 14 of 15 degraded conditions. On a second public bird-vs-drone image set, the same model is
+  right on only 63.7% of clean images and the threshold no longer protects (75% answered accuracy clean, 36% under
+  severe blur). Near duplicates (3.1% of test images) do not explain the clean result. The repository also holds a
+  synthetic multimodal fusion pipeline.
 keywords:
   - drone detection
   - image classification

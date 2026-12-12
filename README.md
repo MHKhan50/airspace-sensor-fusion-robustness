@@ -36,25 +36,36 @@ numbers in `image_study/results/summary.json`.
 
 **Findings.**
 
-1. **Clean accuracy says little about the field.** The classifier is near perfect on clean images (99.7%), but at
-   12-pixel resolution it calls 82% of drones birds, and under strong blur 49%. Low resolution, the normal case for a
-   small object far away, is by far the most damaging corruption; contrast and occlusion matter least.
+1. **Clean accuracy says little about the field.** The classifier is near perfect on clean images (99.7%, 95%
+   interval 99.3-100%), but at 12-pixel resolution it calls 82% of drones birds (78-86%), and under strong blur 49%
+   (44-54%). Low resolution, the normal case for a small object far away, is by far the most damaging corruption;
+   contrast and occlusion matter least.
 2. **The costly error grows faster than the overall error.** Under severe blur accuracy falls 25 points, but the share
    of drones called birds rises from 0.3% to 49%: as images degrade, the model drifts towards "bird", so misses of
    drones dominate the errors.
-3. **Abstaining keeps the answers it does give reliable.** With a threshold set once on clean images, the accuracy of
-   the answers it still gives stays at 99-100% in 14 of 15 conditions (94.6% under severe blur), and drones called
-   birds among those answers stays at or below 0.8%, except for 4.4% under severe blur.
-4. **The price is silence, and it is the right silence.** Under low resolution the system answers 46%, then 1.3%, then
-   0.3% of images: it declines almost everything it would have got wrong. An operator learns that the camera cannot
-   decide, rather than being told "bird".
+3. **On its own image source, abstaining keeps the answers it gives reliable.** With a threshold set once on clean
+   validation images, the accuracy of the answers it still gives stays at 99-100% in 14 of 15 degraded conditions
+   (94.6% under severe blur), and drones called birds among those answers stays at or below 1.4%, except for 4.4%
+   under severe blur. Under low resolution it declines almost every image (coverage 46%, 1.3%, 0.3%).
+4. **On another image set, nothing transfers.** Applied unchanged to a second public bird-vs-drone set (Kaggle
+   "Birds vs Drone Dataset", 400 birds and 428 drones; 1.4% near copies of training images removed), the same model
+   is right on only **63.7%** of clean images (60.4-67.0%) and calls 15% of drones birds. The abstention threshold no
+   longer protects: it answers 41% of clean images and is right on only 75% of those, and under severe blur the
+   answers it still gives are right 36% of the time, with 22% of all drones called birds while it is confident.
+   Confidence learned on one photo collection is not a safety guarantee on another.
 
-**Limits.** One image source: the Pexels photographs are clean, well framed and often close-up, which explains the
-near-perfect clean accuracy, and near-duplicate images across the split are possible, so the clean figure is an upper
-bound. Corruptions are synthetic stand-ins for real optics and weather, applied to the whole frame. One frozen
-backbone and one random split, without confidence intervals (with 367 test drones, 1 drone is 0.27 points). The
-threshold is a single global one; an operational system would also need tests on real long-range footage and on other
-object classes (aircraft, kites, balloons).
+**Checks.** Near duplicates: 3.1% of test images have a near copy in training (difference hash or feature cosine
+>= 0.95); without them clean accuracy is unchanged (99.7%). All conditions have 95% bootstrap intervals (1,000
+resamples of test images). Code: `image_study/followup.py`; notebook `notebooks/bird_drone_followup_cpu.ipynb`;
+numbers in `image_study/results/followup_summary.json`.
+
+![Near duplicates, intervals for every condition, and the second dataset](image_study/results/followup.png)
+
+**Limits.** Two image sources, both web photographs; neither is long-range surveillance footage, and the second set's
+images and labelling conventions differ from the first in ways not controlled here (framing, size of the object,
+image quality). Corruptions are synthetic stand-ins for real optics and weather. One frozen backbone and one split.
+The threshold is a single global one. An operational system would need training and calibration on footage from the
+cameras it will use, and tests on other object classes (aircraft, kites, balloons).
 
 ## Run
 

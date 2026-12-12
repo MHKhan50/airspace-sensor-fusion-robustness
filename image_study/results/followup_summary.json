@@ -1,0 +1,731 @@
+{
+ "split": [
+  1800,
+  450,
+  750
+ ],
+ "abstain_threshold": 0.9890685607050397,
+ "bootstrap_resamples": 1000,
+ "near_duplicates": {
+  "test_with_near_copy_in_train": 0.030666666666666665,
+  "by_hash": 0.024,
+  "by_features": 0.028,
+  "clean_all": {
+   "n": 750,
+   "accuracy": 0.9973333333333333,
+   "drones_called_birds": 0.0027247956403269754,
+   "coverage": 0.9506666666666667,
+   "accuracy_when_answering": 1.0,
+   "drones_called_birds_when_answering": 0.0
+  },
+  "clean_without_near_copies": {
+   "n": 727,
+   "accuracy": 0.9972489683631361,
+   "drones_called_birds": 0.0028169014084507044,
+   "coverage": 0.9559834938101788,
+   "accuracy_when_answering": 1.0,
+   "drones_called_birds_when_answering": 0.0
+  }
+ },
+ "conditions": {
+  "clean-1": {
+   "n": 750,
+   "accuracy": 0.9973333333333333,
+   "drones_called_birds": 0.0027247956403269754,
+   "coverage": 0.9506666666666667,
+   "accuracy_when_answering": 1.0,
+   "drones_called_birds_when_answering": 0.0,
+   "ci95": {
+    "accuracy": [
+     0.9933333333333333,
+     1.0
+    ],
+    "drones_called_birds": [
+     0.0,
+     0.008499187161988154
+    ],
+    "coverage": [
+     0.9333333333333333,
+     0.9653333333333334
+    ],
+    "accuracy_when_answering": [
+     1.0,
+     1.0
+    ],
+    "drones_called_birds_when_answering": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "blur-1": {
+   "n": 750,
+   "accuracy": 0.9666666666666667,
+   "drones_called_birds": 0.051771117166212535,
+   "coverage": 0.7973333333333333,
+   "accuracy_when_answering": 1.0,
+   "drones_called_birds_when_answering": 0.0,
+   "ci95": {
+    "accuracy": [
+     0.9533333333333334,
+     0.9786666666666667
+    ],
+    "drones_called_birds": [
+     0.029496356064549714,
+     0.07466980609418283
+    ],
+    "coverage": [
+     0.768,
+     0.824
+    ],
+    "accuracy_when_answering": [
+     1.0,
+     1.0
+    ],
+    "drones_called_birds_when_answering": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "blur-2": {
+   "n": 750,
+   "accuracy": 0.9186666666666666,
+   "drones_called_birds": 0.1226158038147139,
+   "coverage": 0.5706666666666667,
+   "accuracy_when_answering": 0.9976635514018691,
+   "drones_called_birds_when_answering": 0.0027247956403269754,
+   "ci95": {
+    "accuracy": [
+     0.8999666666666667,
+     0.9373333333333334
+    ],
+    "drones_called_birds": [
+     0.0918598285421423,
+     0.15703175782338194
+    ],
+    "coverage": [
+     0.5346666666666666,
+     0.6053333333333333
+    ],
+    "accuracy_when_answering": [
+     0.992873685103495,
+     1.0
+    ],
+    "drones_called_birds_when_answering": [
+     0.0,
+     0.008404544916558171
+    ]
+   }
+  },
+  "blur-3": {
+   "n": 750,
+   "accuracy": 0.7466666666666667,
+   "drones_called_birds": 0.49318801089918257,
+   "coverage": 0.3973333333333333,
+   "accuracy_when_answering": 0.9463087248322147,
+   "drones_called_birds_when_answering": 0.043596730245231606,
+   "ci95": {
+    "accuracy": [
+     0.7146666666666667,
+     0.7760333333333334
+    ],
+    "drones_called_birds": [
+     0.44173001794953015,
+     0.5442467415070579
+    ],
+    "coverage": [
+     0.364,
+     0.436
+    ],
+    "accuracy_when_answering": [
+     0.9198645104895105,
+     0.9678619922409859
+    ],
+    "drones_called_birds_when_answering": [
+     0.024456521739130436,
+     0.06558277787785984
+    ]
+   }
+  },
+  "noise-1": {
+   "n": 750,
+   "accuracy": 0.9866666666666667,
+   "drones_called_birds": 0.02452316076294278,
+   "coverage": 0.8733333333333333,
+   "accuracy_when_answering": 1.0,
+   "drones_called_birds_when_answering": 0.0,
+   "ci95": {
+    "accuracy": [
+     0.9786666666666667,
+     0.9946666666666667
+    ],
+    "drones_called_birds": [
+     0.010361358901768068,
+     0.040109640005161214
+    ],
+    "coverage": [
+     0.8493333333333334,
+     0.8973333333333333
+    ],
+    "accuracy_when_answering": [
+     1.0,
+     1.0
+    ],
+    "drones_called_birds_when_answering": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "noise-2": {
+   "n": 750,
+   "accuracy": 0.9586666666666667,
+   "drones_called_birds": 0.0681198910081744,
+   "coverage": 0.7586666666666667,
+   "accuracy_when_answering": 0.9982425307557118,
+   "drones_called_birds_when_answering": 0.0027247956403269754,
+   "ci95": {
+    "accuracy": [
+     0.944,
+     0.972
+    ],
+    "drones_called_birds": [
+     0.04443952802359882,
+     0.09356764236795195
+    ],
+    "coverage": [
+     0.7293333333333333,
+     0.7907
+    ],
+    "accuracy_when_answering": [
+     0.9945642256426531,
+     1.0
+    ],
+    "drones_called_birds_when_answering": [
+     0.0,
+     0.008499794193845184
+    ]
+   }
+  },
+  "noise-3": {
+   "n": 750,
+   "accuracy": 0.9186666666666666,
+   "drones_called_birds": 0.1008174386920981,
+   "coverage": 0.468,
+   "accuracy_when_answering": 0.9971509971509972,
+   "drones_called_birds_when_answering": 0.0027247956403269754,
+   "ci95": {
+    "accuracy": [
+     0.8986666666666666,
+     0.9373333333333334
+    ],
+    "drones_called_birds": [
+     0.07161786753681983,
+     0.13296469738081912
+    ],
+    "coverage": [
+     0.43066666666666664,
+     0.5053333333333333
+    ],
+    "accuracy_when_answering": [
+     0.9909896301134972,
+     1.0
+    ],
+    "drones_called_birds_when_answering": [
+     0.0,
+     0.008499794193845184
+    ]
+   }
+  },
+  "low_resolution-1": {
+   "n": 750,
+   "accuracy": 0.872,
+   "drones_called_birds": 0.008174386920980926,
+   "coverage": 0.456,
+   "accuracy_when_answering": 0.9912280701754386,
+   "drones_called_birds_when_answering": 0.0,
+   "ci95": {
+    "accuracy": [
+     0.8493,
+     0.8946666666666667
+    ],
+    "drones_called_birds": [
+     0.0,
+     0.018427192982456132
+    ],
+    "coverage": [
+     0.424,
+     0.49066666666666664
+    ],
+    "accuracy_when_answering": [
+     0.9798850574712644,
+     1.0
+    ],
+    "drones_called_birds_when_answering": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "low_resolution-2": {
+   "n": 750,
+   "accuracy": 0.712,
+   "drones_called_birds": 0.2506811989100817,
+   "coverage": 0.013333333333333334,
+   "accuracy_when_answering": 1.0,
+   "drones_called_birds_when_answering": 0.0,
+   "ci95": {
+    "accuracy": [
+     0.6799666666666667,
+     0.7453333333333333
+    ],
+    "drones_called_birds": [
+     0.20887697801220886,
+     0.29459887573523935
+    ],
+    "coverage": [
+     0.005333333333333333,
+     0.02266666666666667
+    ],
+    "accuracy_when_answering": [
+     1.0,
+     1.0
+    ],
+    "drones_called_birds_when_answering": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "low_resolution-3": {
+   "n": 750,
+   "accuracy": 0.552,
+   "drones_called_birds": 0.8174386920980926,
+   "coverage": 0.0026666666666666666,
+   "accuracy_when_answering": 1.0,
+   "drones_called_birds_when_answering": 0.0,
+   "ci95": {
+    "accuracy": [
+     0.516,
+     0.5880333333333333
+    ],
+    "drones_called_birds": [
+     0.7771739130434783,
+     0.8551254412311122
+    ],
+    "coverage": [
+     0.0,
+     0.006666666666666667
+    ],
+    "accuracy_when_answering": [
+     1.0,
+     1.0
+    ],
+    "drones_called_birds_when_answering": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "low_contrast-1": {
+   "n": 750,
+   "accuracy": 0.9893333333333333,
+   "drones_called_birds": 0.01907356948228883,
+   "coverage": 0.8853333333333333,
+   "accuracy_when_answering": 1.0,
+   "drones_called_birds_when_answering": 0.0,
+   "ci95": {
+    "accuracy": [
+     0.98,
+     0.996
+    ],
+    "drones_called_birds": [
+     0.005493382639159206,
+     0.03581514542714945
+    ],
+    "coverage": [
+     0.86,
+     0.9093333333333333
+    ],
+    "accuracy_when_answering": [
+     1.0,
+     1.0
+    ],
+    "drones_called_birds_when_answering": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "low_contrast-2": {
+   "n": 750,
+   "accuracy": 0.9786666666666667,
+   "drones_called_birds": 0.043596730245231606,
+   "coverage": 0.792,
+   "accuracy_when_answering": 1.0,
+   "drones_called_birds_when_answering": 0.0,
+   "ci95": {
+    "accuracy": [
+     0.9666666666666667,
+     0.988
+    ],
+    "drones_called_birds": [
+     0.024125469168900803,
+     0.06647437277087688
+    ],
+    "coverage": [
+     0.7626666666666667,
+     0.82
+    ],
+    "accuracy_when_answering": [
+     1.0,
+     1.0
+    ],
+    "drones_called_birds_when_answering": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "low_contrast-3": {
+   "n": 750,
+   "accuracy": 0.9573333333333334,
+   "drones_called_birds": 0.08719346049046321,
+   "coverage": 0.648,
+   "accuracy_when_answering": 1.0,
+   "drones_called_birds_when_answering": 0.0,
+   "ci95": {
+    "accuracy": [
+     0.9426666666666667,
+     0.972
+    ],
+    "drones_called_birds": [
+     0.058196307989125666,
+     0.11510244962523837
+    ],
+    "coverage": [
+     0.612,
+     0.6813333333333333
+    ],
+    "accuracy_when_answering": [
+     1.0,
+     1.0
+    ],
+    "drones_called_birds_when_answering": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "occlusion-1": {
+   "n": 750,
+   "accuracy": 0.9973333333333333,
+   "drones_called_birds": 0.0027247956403269754,
+   "coverage": 0.9173333333333333,
+   "accuracy_when_answering": 1.0,
+   "drones_called_birds_when_answering": 0.0,
+   "ci95": {
+    "accuracy": [
+     0.9933333333333333,
+     1.0
+    ],
+    "drones_called_birds": [
+     0.0,
+     0.010448725070829393
+    ],
+    "coverage": [
+     0.8946666666666667,
+     0.936
+    ],
+    "accuracy_when_answering": [
+     1.0,
+     1.0
+    ],
+    "drones_called_birds_when_answering": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "occlusion-2": {
+   "n": 750,
+   "accuracy": 0.9853333333333333,
+   "drones_called_birds": 0.027247956403269755,
+   "coverage": 0.8546666666666667,
+   "accuracy_when_answering": 1.0,
+   "drones_called_birds_when_answering": 0.0,
+   "ci95": {
+    "accuracy": [
+     0.976,
+     0.9933333333333333
+    ],
+    "drones_called_birds": [
+     0.013225772765246448,
+     0.04483062346751731
+    ],
+    "coverage": [
+     0.828,
+     0.8786666666666667
+    ],
+    "accuracy_when_answering": [
+     1.0,
+     1.0
+    ],
+    "drones_called_birds_when_answering": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "occlusion-3": {
+   "n": 750,
+   "accuracy": 0.9333333333333333,
+   "drones_called_birds": 0.1362397820163488,
+   "coverage": 0.7466666666666667,
+   "accuracy_when_answering": 0.9910714285714286,
+   "drones_called_birds_when_answering": 0.013623978201634877,
+   "ci95": {
+    "accuracy": [
+     0.9146666666666666,
+     0.9493333333333334
+    ],
+    "drones_called_birds": [
+     0.10324691539365452,
+     0.17379227053140098
+    ],
+    "coverage": [
+     0.7173,
+     0.7786666666666666
+    ],
+    "accuracy_when_answering": [
+     0.9825151781434733,
+     0.9981786716650303
+    ],
+    "drones_called_birds_when_answering": [
+     0.0027853218817703498,
+     0.026596531537202567
+    ]
+   }
+  }
+ },
+ "external": {
+  "images": {
+   "bird": 400,
+   "drone": 428
+  },
+  "near_copy_of_training_image": 0.014492753623188406,
+  "conditions": {
+   "clean-1": {
+    "n": 816,
+    "accuracy": 0.6372549019607843,
+    "drones_called_birds": 0.15023474178403756,
+    "coverage": 0.4117647058823529,
+    "accuracy_when_answering": 0.7470238095238095,
+    "drones_called_birds_when_answering": 0.009389671361502348,
+    "ci95": {
+     "accuracy": [
+      0.6041666666666666,
+      0.6703431372549019
+     ],
+     "drones_called_birds": [
+      0.12025077177151246,
+      0.18579732576292207
+     ],
+     "coverage": [
+      0.3786764705882353,
+      0.446109068627451
+     ],
+     "accuracy_when_answering": [
+      0.703464883130985,
+      0.7944883592889728
+     ],
+     "drones_called_birds_when_answering": [
+      0.0022777749016359493,
+      0.01923309178743961
+     ]
+    }
+   },
+   "blur-1": {
+    "n": 816,
+    "accuracy": 0.5330882352941176,
+    "drones_called_birds": 0.3403755868544601,
+    "coverage": 0.2193627450980392,
+    "accuracy_when_answering": 0.6927374301675978,
+    "drones_called_birds_when_answering": 0.04225352112676056,
+    "ci95": {
+     "accuracy": [
+      0.5,
+      0.5674019607843137
+     ],
+     "drones_called_birds": [
+      0.2986409255645386,
+      0.3815320228617125
+     ],
+     "coverage": [
+      0.19237132352941178,
+      0.24754901960784315
+     ],
+     "accuracy_when_answering": [
+      0.6289291966543473,
+      0.760483023315072
+     ],
+     "drones_called_birds_when_answering": [
+      0.023583518312985573,
+      0.06222541966426858
+     ]
+    }
+   },
+   "blur-2": {
+    "n": 816,
+    "accuracy": 0.5367647058823529,
+    "drones_called_birds": 0.4765258215962441,
+    "coverage": 0.13357843137254902,
+    "accuracy_when_answering": 0.7064220183486238,
+    "drones_called_birds_when_answering": 0.06338028169014084,
+    "ci95": {
+     "accuracy": [
+      0.5036458333333333,
+      0.5698529411764706
+     ],
+     "drones_called_birds": [
+      0.42957730684072803,
+      0.5204907128514056
+     ],
+     "coverage": [
+      0.1090686274509804,
+      0.15931372549019607
+     ],
+     "accuracy_when_answering": [
+      0.6210263157894738,
+      0.7850786804057831
+     ],
+     "drones_called_birds_when_answering": [
+      0.04115822886044113,
+      0.08715827227387477
+     ]
+    }
+   },
+   "blur-3": {
+    "n": 816,
+    "accuracy": 0.4889705882352941,
+    "drones_called_birds": 0.7793427230046949,
+    "coverage": 0.17892156862745098,
+    "accuracy_when_answering": 0.3561643835616438,
+    "drones_called_birds_when_answering": 0.22065727699530516,
+    "ci95": {
+     "accuracy": [
+      0.45465686274509803,
+      0.5232843137254902
+     ],
+     "drones_called_birds": [
+      0.7409797722360227,
+      0.816626935615322
+     ],
+     "coverage": [
+      0.15318627450980393,
+      0.20468749999999997
+     ],
+     "accuracy_when_answering": [
+      0.28378378378378377,
+      0.42955143997961087
+     ],
+     "drones_called_birds_when_answering": [
+      0.18248131940360465,
+      0.2566883190914125
+     ]
+    }
+   },
+   "low_resolution-1": {
+    "n": 816,
+    "accuracy": 0.5416666666666666,
+    "drones_called_birds": 0.18544600938967137,
+    "coverage": 0.22549019607843138,
+    "accuracy_when_answering": 0.5489130434782609,
+    "drones_called_birds_when_answering": 0.01643192488262911,
+    "ci95": {
+     "accuracy": [
+      0.5073529411764706,
+      0.5759803921568627
+     ],
+     "drones_called_birds": [
+      0.1466992665036675,
+      0.21968091656319585
+     ],
+     "coverage": [
+      0.19852941176470587,
+      0.2536764705882353
+     ],
+     "accuracy_when_answering": [
+      0.47335438193647145,
+      0.6243266574585635
+     ],
+     "drones_called_birds_when_answering": [
+      0.004796163069544364,
+      0.028856981981981975
+     ]
+    }
+   },
+   "low_resolution-2": {
+    "n": 816,
+    "accuracy": 0.4681372549019608,
+    "drones_called_birds": 0.6197183098591549,
+    "coverage": 0.029411764705882353,
+    "accuracy_when_answering": 0.4583333333333333,
+    "drones_called_birds_when_answering": 0.007042253521126761,
+    "ci95": {
+     "accuracy": [
+      0.43746936274509807,
+      0.5024509803921569
+     ],
+     "drones_called_birds": [
+      0.5754716981132075,
+      0.6609435001883515
+     ],
+     "coverage": [
+      0.01838235294117647,
+      0.041666666666666664
+     ],
+     "accuracy_when_answering": [
+      0.2646671826625387,
+      0.6522157190635451
+     ],
+     "drones_called_birds_when_answering": [
+      0.0,
+      0.016092880978865406
+     ]
+    }
+   },
+   "low_resolution-3": {
+    "n": 816,
+    "accuracy": 0.43014705882352944,
+    "drones_called_birds": 0.8661971830985915,
+    "coverage": 0.003676470588235294,
+    "accuracy_when_answering": 0.6666666666666666,
+    "drones_called_birds_when_answering": 0.0,
+    "ci95": {
+     "accuracy": [
+      0.3970281862745098,
+      0.463265931372549
+     ],
+     "drones_called_birds": [
+      0.8329360766337035,
+      0.8963133640552995
+     ],
+     "coverage": [
+      0.0,
+      0.00857843137254902
+     ],
+     "accuracy_when_answering": [
+      0.0,
+      1.0
+     ],
+     "drones_called_birds_when_answering": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ }
+}
