@@ -129,15 +129,22 @@ def ece(p, y, bins=10):
     return float(e)
 
 
-def run(items, out, encode, max_per_class=1500):
-    from sklearn.linear_model import LogisticRegression
-    os.makedirs(out, exist_ok=True)
-    random.seed(SEED); rng = np.random.default_rng(SEED)
+def split_items(items, max_per_class=1500):
+    """Balanced 60/15/25 split; the same seed gives the same split in every script."""
+    random.seed(SEED)
     by = {"bird": [i for i in items if i[1] == "bird"], "drone": [i for i in items if i[1] == "drone"]}
     for k in by:
         random.shuffle(by[k]); by[k] = by[k][:max_per_class]
     data = by["bird"] + by["drone"]; random.shuffle(data)
-    n = len(data); tr, va, te = data[: int(0.6 * n)], data[int(0.6 * n): int(0.75 * n)], data[int(0.75 * n):]
+    n = len(data)
+    return by, (data[: int(0.6 * n)], data[int(0.6 * n): int(0.75 * n)], data[int(0.75 * n):])
+
+
+def run(items, out, encode, max_per_class=1500):
+    from sklearn.linear_model import LogisticRegression
+    os.makedirs(out, exist_ok=True)
+    rng = np.random.default_rng(SEED)
+    by, (tr, va, te) = split_items(items, max_per_class)
     y = lambda s: np.array([1 if l == "drone" else 0 for _, l in s])  # noqa: E731
     Xtr, Xva = encode([p for p, _ in tr], "clean", 1, rng), encode([p for p, _ in va], "clean", 1, rng)
     m = LogisticRegression(max_iter=3000, C=1.0).fit(Xtr, y(tr))
