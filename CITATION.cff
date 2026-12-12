@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "AirFusion: reliability-aware multimodal sensor fusion for civilian airspace safety"
-version: 0.1.0
-date-released: 2026-11-25
+title: "AirFusion: bird or drone under camera degradation, robustness and abstention of an image classifier"
+version: 0.2.0
+date-released: 2026-12-12
 type: software
 license: MIT
 repository-code: "https://github.com/MHKhan50/airspace-sensor-fusion-robustness"
@@ -11,9 +11,17 @@ authors:
     given-names: Muzammal
     affiliation: "Independent researcher, Glasgow, United Kingdom"
     orcid: "https://orcid.org/0009-0001-2570-5686"
+abstract: >-
+  A frozen ResNet-18 bird-versus-drone classifier trained on 3,000 Pexels images reaches 99.7% clean accuracy, but
+  under camera degradation it drifts towards "bird": at 12-pixel resolution it calls 82% of drones birds, and under
+  strong blur 49%. An abstention threshold fixed on clean validation images keeps the accuracy of the answers it gives
+  at 99-100% in 14 of 15 degraded conditions, with at most 0.8% of drones called birds (4.4% under severe blur), by
+  declining most images it would get wrong. The repository also holds a synthetic multimodal fusion pipeline.
 keywords:
-  - sensor fusion
-  - multimodal learning
-  - missing modalities
-  - calibration
+  - drone detection
+  - image classification
   - robustness
+  - image corruption
+  - abstention
+  - calibration
+  - sensor fusion
