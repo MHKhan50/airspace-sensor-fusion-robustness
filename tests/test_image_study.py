@@ -9,9 +9,11 @@ import image_study as im  # noqa: E402
 
 def _imgs(tmp):
     from PIL import Image
+
     rng = np.random.default_rng(0)
     for lab, val in (("Birds", 40), ("drone_images", 200)):
-        d = tmp / "data" / lab; d.mkdir(parents=True)
+        d = tmp / "data" / lab
+        d.mkdir(parents=True)
         for i in range(40):
             a = np.clip(rng.normal(val, 20, (32, 32, 3)), 0, 255).astype(np.uint8)
             Image.fromarray(a).save(d / f"{i}.png")
@@ -20,6 +22,7 @@ def _imgs(tmp):
 
 def _encode(paths, kind, sev, rng):
     from PIL import Image
+
     out = []
     for p in paths:
         a = np.asarray(im.corrupt(Image.open(p).convert("RGB"), kind, sev, rng)).astype(float)
@@ -44,8 +47,10 @@ def test_label_of():
 
 def test_yolo_fallback(tmp_path):
     from PIL import Image
+
     for split in ("train",):
-        (tmp_path / split / "images").mkdir(parents=True); (tmp_path / split / "labels").mkdir()
+        (tmp_path / split / "images").mkdir(parents=True)
+        (tmp_path / split / "labels").mkdir()
         for i, c in enumerate([0, 1, 1]):
             Image.fromarray(np.zeros((8, 8, 3), np.uint8)).save(tmp_path / split / "images" / f"x{i}.jpg")
             (tmp_path / split / "labels" / f"x{i}.txt").write_text(f"{c} 0.5 0.5 0.2 0.2\n")
@@ -58,10 +63,12 @@ def test_followup(tmp_path):
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "image_study"))
     import followup as fu
     from PIL import Image
+
     main = _imgs(tmp_path / "m")
     rng = np.random.default_rng(1)
     for lab, val in (("bird", 50), ("drone", 190)):
-        d = tmp_path / "e" / lab; d.mkdir(parents=True)
+        d = tmp_path / "e" / lab
+        d.mkdir(parents=True)
         for i in range(30):
             Image.fromarray(np.clip(rng.normal(val, 25, (32, 32, 3)), 0, 255).astype(np.uint8)).save(d / f"e{i}.png")
     ext = im.find_images([str(tmp_path / "e")])

@@ -1,5 +1,7 @@
 # AirFusion
 
+[![CI](https://github.com/MHKhan50/airspace-sensor-fusion-robustness/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/airspace-sensor-fusion-robustness/actions/workflows/ci.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25136427.svg)](https://doi.org/10.5281/zenodo.25136427)
 
 Research code for **reliability-aware multimodal sensor fusion** in civilian airspace safety: classifying an airborne
@@ -109,6 +111,16 @@ accuracy, Brier score and calibration error under modality dropout, with confide
 ## Licence
 
 MIT. See `LICENSE`.
+
+## Development
+
+```bash
+make install   # dependencies
+make test      # unit tests
+make lint      # ruff lint and format check
+```
+
+Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
 ## Authors
 

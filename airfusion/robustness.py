@@ -1,8 +1,7 @@
 import numpy as np
 import pandas as pd
-
-from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, f1_score
+from sklearn.model_selection import train_test_split
 
 from airfusion.data import FEATURES
 from airfusion.model import build
@@ -42,9 +41,7 @@ def corrupt_data(X, condition, seed=42):
         rng = np.random.default_rng(seed)
         columns = FEATURES[:8]
         noise = rng.normal(0, 0.15, X[columns].shape)
-        X[columns] = np.clip(
-            X[columns].to_numpy() + noise, 0, 1
-        )
+        X[columns] = np.clip(X[columns].to_numpy() + noise, 0, 1)
 
     return X
 
@@ -53,9 +50,7 @@ def evaluate_conditions(df):
     X = df[FEATURES].copy()
     y = df["label"].copy()
 
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, random_state=42, stratify=y
-    )
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
 
     model = build()
     model.fit(X_train, y_train)
@@ -88,18 +83,16 @@ def evaluate_conditions(df):
             actual = y_test.loc[available]
 
             accuracy = accuracy_score(actual, predictions)
-            macro_f1 = f1_score(
-                actual, predictions,
-                average="macro",
-                zero_division=0
-            )
+            macro_f1 = f1_score(actual, predictions, average="macro", zero_division=0)
 
-        results.append({
-            "condition": condition,
-            "coverage": coverage,
-            "accuracy": accuracy,
-            "macro_f1": macro_f1,
-        })
+        results.append(
+            {
+                "condition": condition,
+                "coverage": coverage,
+                "accuracy": accuracy,
+                "macro_f1": macro_f1,
+            }
+        )
 
     return pd.DataFrame(results)
 
@@ -111,9 +104,6 @@ if __name__ == "__main__":
     print("\nExtended Sensor Robustness Evaluation")
     print(results.to_string(index=False))
 
-    results.to_csv(
-        "artifacts/robustness_results.csv",
-        index=False
-    )
+    results.to_csv("artifacts/robustness_results.csv", index=False)
 
     print("\nSaved artifacts/robustness_results.csv")
