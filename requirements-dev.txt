@@ -1,0 +1,10 @@
+-r requirements.txt
+# Extra packages for the research studies and tests in this repository.
+Pillow
+matplotlib
+pytest
+ruff
+
+# Optional, only to re-run the full studies (large downloads; tests do not need them):
+# torch
+# torchvision
